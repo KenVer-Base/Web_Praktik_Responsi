@@ -1,0 +1,24 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<h2>Tambah Skill</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    
+    <label>Nama Skill:</label><br>
+    <input type="text" name="skill_name" required><br><br>
+
+    <label>Tingkat:</label><br>
+    <select name="level" required>
+        <option value="" disabled selected>-- Pilih Level --</option>
+        <option value="Pemula">Pemula</option>
+        <option value="Senior">Senior</option>
+        <option value="Sepuh">Sepuh</option>
+    </select><br><br>
+
+    <label>File Ikon (Opsional):</label><br>
+    <input type="file" name="icon" accept="image/*"><br><br>
+
+    <button type="submit">Simpan</button>
+</form>
+{% endblock %}

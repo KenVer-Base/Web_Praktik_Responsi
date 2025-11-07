@@ -1,0 +1,18 @@
+{% extends "admin/layout.html" %}
+{% block content %}
+<h2>Tambah Project</h2>
+<form method="POST" enctype="multipart/form-data">
+    <label>Judul:</label><br>
+    <input type="text" name="title" required><br><br>
+    <label>Deskripsi:</label><br>
+    <textarea name="description" required></textarea><br><br>
+    <div class="form-group">
+    <label>Link Project:</label>
+    <input type="text" name="link" class="form-control" placeholder="Masukkan link project">
+</div>
+
+    <label>Gambar:</label><br>
+    <input type="file" name="image"><br><br>
+    <button type="submit">Simpan</button>
+</form>
+{% endblock %}

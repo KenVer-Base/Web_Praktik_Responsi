@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user[0] if user else 'My Portfolio' }} - Halaman Utama</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<style>
+    /* =================================
+   GLOBAL STYLES (MODERN DARK THEME)
+   ================================= */
+:root {
+    --primary-color: #2dd4bf; 
+    --bg-color: #1f2937;      
+    --surface-color: #374151;
+    --text-color: #e5e7eb;   
+    --text-light: #9ca3af; 
+    --border-color: #4b5563; 
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --black-text: #1f2937; /* Teks untuk tombol/link primary */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: filter 0.3s ease;
+}
+
+a:hover {
+    filter: brightness(0.9);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =================================
+   NAVBAR
+   ================================= */
+.navbar {
+    background-color: var(--surface-color);
+    box-shadow: var(--shadow);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.nav-brand:hover {
+    filter: none;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-color);
+}
+
+/* =================================
+   MAIN CONTENT & SECTIONS
+   ================================= */
+.main-content {
+    padding-top: 40px; 
+}
+
+/* Section wrapper (Profile, Projects, Skills) */
+.profile, .projects, .skills {
+    padding: 40px;
+    background-color: var(--surface-color);
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+/* =================================
+   PROFILE SECTION
+   ================================= */
+.profile .profile-content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.profile-image-container {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+}
+
+.profile-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-image-container.fallback svg {
+    color: var(--primary-color);
+    width: 80px;
+    height: 80px;
+}
+
+.profile-text-content {
+    flex-grow: 1;
+}
+
+.profile-text-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.profile-bio {
+    font-size: 1.2rem;
+    color: var(--text-color); /* Bio pakai teks utama */
+}
+
+/* =================================
+   PROJECTS SECTION
+   ================================= */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    /* Kartu proyek lebih gelap agar kontras dengan section */
+    background-color: var(--bg-color); 
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-card .content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.project-card p {
+    flex-grow: 1;
+    color: var(--text-light);
+}
+
+.project-link {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--black-text);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.project-link:hover {
+    color: var(--black-text);
+    filter: brightness(0.9);
+}
+
+/* =================================
+   SKILLS SECTION
+   ================================= */
+.skills ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-item {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.skill-item strong {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+/* static/css/style.css */
+
+/* ... (CSS Anda yang lain) ... */
+
+.skill-item {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    
+    /* Tambahkan ini untuk merapikan ikon dan teks */
+    display: flex;
+    align-items: center;
+}
+
+/* CSS baru untuk ikon yang diunggah */
+.skill-icon {
+    width: 30px;  /* Atur ukuran ikon */
+    height: 30px; /* Atur ukuran ikon */
+    margin-right: 12px; /* Jarak antara ikon dan teks */
+    border-radius: 4px; /* Sedikit lengkungan di sudut ikon */
+}
+
+.skill-item strong {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+/* =================================
+   FOOTER
+   ================================= */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 30px;
+    color: var(--text-light);
+    border-top: 1px solid var(--border-color);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+   ================================= */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+    
+    .nav-brand {
+        margin-bottom: 15px;
+    }
+
+    .nav-links li {
+        margin: 0 10px;
+    }
+    
+    .profile .profile-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .profile-image-container {
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile-text-content h1 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+<nav class="navbar">
+    <div class="container">
+        <a href="/" class="nav-brand">{{ user[0] if user else 'My Portfolio' }}</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container main-content">
+
+    <div class="profile" id="profile">
+        <div class="profile-content-wrapper">
+            
+            {% if user and user[2] %}
+                <div class="profile-image-container">
+                    <img src="{{ url_for('static', filename='uploads/' + user[2]) }}" alt="Foto Profil {{ user[0] }}">
+                </div>
+            {% else %}
+                <div class="profile-image-container fallback">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+            {% endif %}
+
+            <div class="profile-text-content">
+                {% if user %}
+                <h1>Selamat datang, saya {{ user[0] }}</h1> 
+                <p class="profile-bio">{{ user[1] }}</p> 
+                {% else %}
+                <h1>Selamat Datang</h1>
+                <p class="profile-bio">Belum ada profil pengguna.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="projects" id="projects">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            {% for p in projects %}
+            <div class="project-card">
+                {% if p[2] %}
+                <img src="{{ url_for('static', filename='uploads/' + p[2]) }}" alt="{{ p[0] }}">
+                {% endif %}
+                
+                <div class="content">
+                    <h3>{{ p[0] }}</h3>
+                    <p>{{ p[1] }}</p>
+                    {% if p[3] %}
+                    <a href="{{ p[3] }}" class="project-link" target="_blank">View Project</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+<div class="skills" id="skills">
+    <h2>My Skills</h2>
+    <ul>
+        {% for s in skills %}
+        <li class="skill-item">
+            
+            {% if s[2] %}
+                <img src="{{ url_for('static', filename='uploads/' + s[2]) }}" alt="{{ s[0] }} ikon" class="skill-icon">
+            {% endif %}
+
+            <strong>{{ s[0] }}</strong> <span>{{ s[1] }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+</div> <footer>
+    <div class="container">
+        <p>&copy; 2025 {{ user[0] if user else 'My Portfolio' }}</p>
+    </div>
+</footer>
+
+</body>
+</html>

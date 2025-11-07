@@ -1,0 +1,28 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<h2>Edit Project</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    
+    <label>Judul:</label><br>
+    <input type="text" name="title" value="{{ project[1] }}" required><br><br>
+
+    <label>Deskripsi:</label><br>
+    <textarea name="description" required>{{ project[2] }}</textarea><br><br>
+
+    <label>Link (Opsional):</label><br>
+    <input type="text" name="link" value="{{ project[4] }}"><br><br>
+
+    <label>Ganti Gambar (Opsional):</label><br>
+    <input type="file" name="image" accept="image/*"><br><br>
+
+    {% if project[3] %}
+        <p>Gambar saat ini:</p>
+        <img src="{{ url_for('static', filename='uploads/' + project[3]) }}" alt="{{ project[1] }}" style="width: 200px; border-radius: 8px;">
+        <br><br>
+    {% endif %}
+
+    <button type="submit">Simpan Perubahan</button>
+</form>
+{% endblock %}

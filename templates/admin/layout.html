@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_style.css') }}">
+</head>
+<body>
+    <style>
+        /* =================================
+   ADMIN GLOBAL STYLES
+   ================================= */
+:root {
+    --primary-color: #2dd4bf; 
+    --danger-color: #f87171;  /* Merah lebih cerah untuk dark mode */
+    --bg-color: #1f2937;      /* Latar belakang utama (paling gelap) */
+    --surface-color: #374151; /* Latar belakang sidebar, card, tabel */
+    --text-color: #e5e7eb;   
+    --text-light: #9ca3af; 
+    --border-color: #4b5563; 
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --black-text: #1f2937; /* Untuk teks di atas tombol primary */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Sama seperti login */
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    color: var(--text-color);
+}
+
+/* =================================
+   SIDEBAR (NAVIGASI)
+   ================================= */
+.sidebar {
+    width: 250px;
+    background-color: var(--surface-color);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.sidebar nav a:hover {
+    background-color: var(--primary-color);
+    color: var(--black-text);
+}
+
+.sidebar nav a.logout {
+    margin-top: 20px;
+    background-color: var(--danger-color);
+    color: var(--white-text);
+}
+
+.sidebar nav a.logout:hover {
+    filter: brightness(0.9);
+}
+
+.nav-divider {
+    border-color: var(--border-color);
+    margin: 10px 0;
+    opacity: 0.5;
+}
+
+/* =================================
+   MAIN CONTENT
+   ================================= */
+.main-content {
+    margin-left: 250px; /* Lebar sidebar */
+    padding: 30px;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+}
+
+.main-content h1,
+.main-content h2 {
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* =================================
+   FORM STYLING
+   ================================= */
+form {
+    background: var(--surface-color);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="file"],
+form textarea,
+form select { /* Tambahkan select untuk dropdown */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.3);
+}
+
+form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+form button {
+    background-color: var(--primary-color);
+    color: var(--black-text);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: filter 0.3s;
+}
+
+form button:hover {
+    filter: brightness(0.9);
+}
+
+/* =================================
+   TABLE STYLING (UNTUK DASHBOARD)
+   ================================= */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: var(--surface-color);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: var(--bg-color);
+    font-weight: 600;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.btn-delete {
+    display: inline-block;
+    background-color: var(--danger-color);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: filter 0.3s;
+}
+
+.btn-delete:hover {
+    filter: brightness(0.9);
+}
+
+/* Ini adalah class untuk tombol HAPUS (warna merah) */
+.btn-delete {
+    display: inline-block;
+    background-color: var(--danger-color); /* var(--danger-color) adalah #f87171 (Merah) */
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: filter 0.3s;
+}
+
+.btn-delete:hover {
+    filter: brightness(0.9);
+}
+
+/* Ini adalah class untuk tombol EDIT (warna teal) */
+.btn-edit {
+    display: inline-block;
+    background-color: var(--primary-color); /* var(--primary-color) adalah #2dd4bf (Teal) */
+    color: var(--black-text); /* Teks gelap di tombol terang */
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: filter 0.3s;
+    margin-right: 5px; /* Memberi jarak dari tombol Hapus */
+}
+
+.btn-edit:hover {
+    filter: brightness(0.9);
+}
+
+/* =================================
+   FLASH MESSAGES
+   ================================= */
+.flash {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.flash.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.flash.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+    </style>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('edit_profile') }}">Edit Profil</a>
+            <hr class="nav-divider">
+            <a href="{{ url_for('new_project') }}">Tambah Project Baru</a>
+            <a href="{{ url_for('new_skill') }}">Tambah Skill Baru</a>
+            <hr class="nav-divider">
+            <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

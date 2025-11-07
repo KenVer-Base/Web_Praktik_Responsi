@@ -1,0 +1,25 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+<h2>Edit Profil</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    
+    <label>Nama:</label><br>
+    <input type="text" name="name" value="{{ user[3] }}" required><br><br>
+
+    <label>Bio:</label><br>
+    <textarea name="bio" required>{{ user[4] }}</textarea><br><br>
+    
+    <label>Photo:</label><br>
+    <input type="file" name="photo" accept="image/*"><br><br>
+
+    {% if user[5] %}
+        <p>Foto saat ini:</p>
+        <img src="{{ url_for('static', filename='uploads/' + user[5]) }}" alt="Foto Profil" style="width: 150px; height: auto; border-radius: 8px;">
+        <br><br>
+    {% endif %}
+
+    <button type="submit">Simpan</button>
+</form>
+{% endblock %}
